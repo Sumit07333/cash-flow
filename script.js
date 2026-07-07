@@ -486,8 +486,7 @@ function downloadReport() {
   doc.setFontSize(9);
   const nowStr = new Date().toLocaleString();
   doc.text(`Generated: ${nowStr}`, 135, 18);
-  doc.text(`Currency Base: ${state.currency} (${getCurrencySymbol()})`, 135, 25);
-
+  doc.text(`Currency Base: ${state.currency}`, 135, 25);
   let y = 52;
 
   // Overview Panel
@@ -510,10 +509,16 @@ function downloadReport() {
   doc.setFontSize(11);
   doc.setFont("helvetica", "bold");
   doc.setTextColor(...darkColor);
-  doc.text(formatMoney(state.salary), 25, y + 17);
+  doc.text(`INR ${state.salary.toLocaleString('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+ })}`, 25, y + 17);
 
   doc.setTextColor(244, 63, 94); // Rose-500
-  doc.text(formatMoney(totalExpenses), 85, y + 17);
+ doc.text(`INR ${totalExpenses.toLocaleString('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+ })}`, 85, y + 17);
 
   // Dynamic remaining balance color
   if (isBelowThreshold) {
@@ -521,7 +526,10 @@ function downloadReport() {
   } else {
     doc.setTextColor(16, 185, 129); // Emerald-500
   }
-  doc.text(formatMoney(remainingBalance), 145, y + 17);
+ doc.text(`INR ${remainingBalance.toLocaleString('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+ })}`, 145, y + 17);
 
   y += 38;
 
@@ -583,7 +591,10 @@ function downloadReport() {
 
       doc.setFont("helvetica", "bold");
       doc.setTextColor(...darkColor);
-      doc.text(formatMoney(exp.amount), 170, y + 6);
+     doc.text(`INR ${exp.amount.toLocaleString('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+ })}`, 170, y + 6);
 
       y += 8;
     });
